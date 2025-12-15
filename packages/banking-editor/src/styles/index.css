@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Banking Editor Core Styles */
+.banking-editor-container {
+  @apply relative flex w-full bg-white rounded-lg shadow-lg border border-gray-200;
+}
+
+.banking-editor-main {
+  @apply flex-1 flex flex-col min-h-[400px];
+}
+
+.banking-editor-toolbar {
+  @apply flex flex-wrap items-center gap-1 p-2 border-b border-gray-200 bg-gray-50 rounded-t-lg;
+}
+
+.banking-editor-toolbar button {
+  @apply p-2 rounded hover:bg-gray-200 transition-colors text-gray-700;
+}
+
+.banking-editor-toolbar button.active {
+  @apply bg-bank-secondary text-white;
+}
+
+.banking-editor-toolbar .separator {
+  @apply w-px h-6 bg-gray-300 mx-1;
+}
+
+.banking-editor-content {
+  @apply flex-1 overflow-auto;
+}
+
+.banking-editor-content .ql-container {
+  @apply border-none text-base;
+}
+
+.banking-editor-content .ql-editor {
+  @apply min-h-[350px] p-4 focus:outline-none;
+}
+
+/* Mode Toggle Styles */
+.mode-toggle {
+  @apply flex items-center gap-2 px-3 py-1 rounded-full border text-sm;
+}
+
+.mode-toggle.editing {
+  @apply border-green-500 bg-green-50 text-green-700;
+}
+
+.mode-toggle.suggesting {
+  @apply border-blue-500 bg-blue-50 text-blue-700;
+}
+
+/* Advanced Table Styles */
+.ql-editor table {
+  @apply border-collapse w-full my-4;
+}
+
+.ql-editor table td {
+  @apply border border-gray-300 p-2 min-w-[80px] relative;
+}
+
+.ql-editor table td[data-merged="true"] {
+  @apply bg-blue-50;
+}
+
+.ql-editor table td.selected {
+  @apply bg-blue-100 outline outline-2 outline-blue-500;
+}
+
+/* Column Resize Handle */
+.table-column-resize-handle {
+  @apply absolute top-0 right-0 w-1 h-full cursor-col-resize bg-transparent hover:bg-blue-500 z-10;
+}
+
+.table-column-resize-handle:hover,
+.table-column-resize-handle.active {
+  @apply bg-blue-500;
+}
+
+/* Table Context Menu */
+.table-context-menu {
+  @apply absolute bg-white rounded-lg shadow-xl border border-gray-200 py-1 z-50 min-w-[180px];
+}
+
+.table-context-menu-item {
+  @apply px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2 text-sm text-gray-700;
+}
+
+.table-context-menu-item:hover {
+  @apply bg-gray-100;
+}
+
+.table-context-menu-separator {
+  @apply h-px bg-gray-200 my-1;
+}
+
+/* Suggestion Mode Styles (Track Changes) */
+.suggestion-insert {
+  @apply bg-suggestion-add underline text-green-800;
+  text-decoration-color: #16a34a;
+}
+
+.suggestion-delete {
+  @apply bg-suggestion-delete line-through text-red-800;
+  text-decoration-color: #dc2626;
+}
+
+.suggestion-marker {
+  @apply inline-block relative;
+}
+
+.suggestion-marker::before {
+  content: attr(data-author);
+  @apply absolute -top-5 left-0 text-xs bg-gray-800 text-white px-1 rounded opacity-0 transition-opacity whitespace-nowrap;
+}
+
+.suggestion-marker:hover::before {
+  @apply opacity-100;
+}
+
+/* Suggestion Tooltip */
+.suggestion-tooltip {
+  @apply absolute bg-white rounded-lg shadow-xl border border-gray-200 p-2 z-50 flex gap-2;
+}
+
+.suggestion-tooltip button {
+  @apply px-3 py-1 rounded text-sm font-medium transition-colors;
+}
+
+.suggestion-tooltip button.accept {
+  @apply bg-green-500 text-white hover:bg-green-600;
+}
+
+.suggestion-tooltip button.reject {
+  @apply bg-red-500 text-white hover:bg-red-600;
+}
+
+/* Comment Styles */
+.comment-highlight {
+  @apply bg-comment-highlight cursor-pointer;
+}
+
+.comment-highlight:hover {
+  @apply bg-yellow-300;
+}
+
+.comment-highlight.active {
+  @apply bg-yellow-300 ring-2 ring-yellow-500;
+}
+
+/* Comment Sidebar */
+.comment-sidebar {
+  @apply w-80 border-l border-gray-200 bg-gray-50 overflow-y-auto;
+}
+
+.comment-sidebar-header {
+  @apply p-3 border-b border-gray-200 font-semibold text-gray-700 bg-white;
+}
+
+.comment-thread {
+  @apply p-3 border-b border-gray-200 bg-white hover:bg-gray-50 cursor-pointer transition-colors;
+}
+
+.comment-thread.active {
+  @apply bg-yellow-50 border-l-4 border-l-yellow-500;
+}
+
+.comment-thread-text {
+  @apply text-sm text-gray-500 italic mb-2 line-clamp-2;
+}
+
+.comment-content {
+  @apply text-sm text-gray-700;
+}
+
+.comment-meta {
+  @apply text-xs text-gray-400 mt-1 flex items-center justify-between;
+}
+
+.comment-author {
+  @apply font-medium text-gray-600;
+}
+
+.comment-input-container {
+  @apply p-3 border-t border-gray-200 bg-white;
+}
+
+.comment-input {
+  @apply w-full p-2 border border-gray-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-bank-secondary focus:border-transparent;
+}
+
+.comment-submit {
+  @apply mt-2 px-4 py-1.5 bg-bank-primary text-white rounded-lg text-sm font-medium hover:bg-bank-secondary transition-colors;
+}
+
+/* Reply Input */
+.reply-container {
+  @apply mt-2 pt-2 border-t border-gray-100;
+}
+
+.reply-item {
+  @apply mt-2 pl-3 border-l-2 border-gray-200;
+}
+
+.reply-content {
+  @apply text-sm text-gray-600;
+}
+
+/* Add Comment Button */
+.add-comment-btn {
+  @apply fixed z-40 bg-yellow-400 hover:bg-yellow-500 text-gray-800 p-2 rounded-full shadow-lg transition-all;
+}
+
+/* Tooltip Styles */
+.banking-tooltip {
+  @apply absolute bg-gray-900 text-white text-xs px-2 py-1 rounded shadow-lg z-50 whitespace-nowrap;
+}
+
+/* Quill Editor Overrides */
+.ql-snow .ql-picker.ql-header {
+  @apply w-auto;
+}
+
+.ql-toolbar.ql-snow {
+  @apply border-0 border-b border-gray-200;
+}
+
+.ql-container.ql-snow {
+  @apply border-0;
+}
+
+/* Export Button */
+.export-button {
+  @apply px-4 py-2 bg-bank-primary text-white rounded-lg font-medium hover:bg-bank-secondary transition-colors flex items-center gap-2;
+}
+
+/* Loading State */
+.banking-editor-loading {
+  @apply flex items-center justify-center h-full text-gray-500;
+}
+
+/* Empty State */
+.banking-editor-empty {
+  @apply text-gray-400 italic;
+}
